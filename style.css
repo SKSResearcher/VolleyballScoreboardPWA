@@ -5,29 +5,38 @@ body{margin:0;background:var(--bg);color:#fff;font-family:Inter,ui-sans-serif,sy
 button,input{font:inherit}
 button{touch-action:manipulation;cursor:pointer}
 .app{width:min(100%,520px);margin:0 auto;padding: max(14px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column;gap:16px}
-.topbar,.brand,.actions,.saved-title-row,.history-head,.current-set{display:flex;align-items:center;justify-content:space-between}
-.brand{justify-content:flex-start;gap:8px;font-size:14px;font-weight:850;letter-spacing:.09em}
-.ball{font-size:23px}
+.topbar,.brand,.topbar-right,.actions,.saved-title-row,.history-head,.current-set{display:flex;align-items:center;justify-content:space-between}
+.brand{justify-content:flex-start;gap:9px;font-size:14px;font-weight:850;letter-spacing:.09em}
+.topbar-right{gap:8px}
+.sks-logo{display:grid;place-items:center;width:38px;height:32px;border-radius:9px;background:linear-gradient(135deg,#ef4444 0 48%,#2563eb 52%);font-size:14px;font-weight:1000;letter-spacing:-.07em;color:#fff;text-shadow:0 1px 3px #0008;box-shadow:0 3px 12px #0005;border:1px solid #ffffff55}
+.wake-btn{border:1px solid #475569;background:#172235;color:#cbd5e1;border-radius:30px;padding:7px 9px;font-size:9px;font-weight:850;letter-spacing:.03em;white-space:nowrap}
+.wake-btn.active{background:#14532d;border-color:#22c55e;color:#bbf7d0}
 .status{font-size:10px;font-weight:800;letter-spacing:.08em;padding:7px 10px;border-radius:30px;background:#14532d;color:#bbf7d0}
 .status.finished{background:#713f12;color:#fde68a}
 .heading{text-align:center;margin:0}
 .heading h1{font-size:clamp(24px,7vw,32px);letter-spacing:.08em;margin:0;font-weight:900}
 .heading p{font-size:11px;color:var(--muted);letter-spacing:.1em;margin:5px 0 0}
 .teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.team-card{min-width:0;border-radius:19px;padding:11px 9px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.team-card{min-width:0;border-radius:19px;padding:17px 10px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;text-align:center;min-height:320px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;position:relative;overflow:hidden;transition:transform .15s,filter .15s;box-shadow:0 8px 22px #0003;outline:none}
+.team-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.team-card:active{transform:scale(.985)}
+.team-card.disabled{cursor:default;opacity:.85}
 .team-card.red{background:linear-gradient(160deg,#991b1b,#7f1d1d)}
 .team-card.blue{background:linear-gradient(160deg,#1e40af,#1e3a8a)}
 .team-head{width:100%;border-radius:11px;padding:9px 4px;background:#ffffff18;display:flex;flex-direction:column;gap:3px}
 .team-name{width:100%;min-width:0;text-align:center;color:white;background:transparent;border:0;outline:0;font-weight:850;font-size:clamp(13px,3.7vw,17px);text-overflow:ellipsis}
 .team-name:focus{background:#ffffff20;border-radius:5px}
 .team-sub{font-size:9px;letter-spacing:.12em;color:#ffffffbd;font-weight:700}
-.score{font-size:clamp(65px,19vw,96px);line-height:1;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.06em;padding:4px 0}
+.score{font-size:clamp(78px,23vw,112px);line-height:1;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.06em;padding:4px 0}
 .sets-label{font-size:9px;letter-spacing:.12em;color:#ffffffb8;font-weight:700}
 .sets-count{font-size:23px;font-weight:850;line-height:1}
-.point-btn{width:100%;min-height:58px;border:0;border-radius:13px;background:#fff;color:#111827;font-size:25px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 3px 0 #0002}
-.point-btn span{font-size:13px;letter-spacing:.08em}
-.point-btn:active{transform:translateY(2px);box-shadow:none}
-.point-btn:disabled{opacity:.45;cursor:not-allowed}
+@keyframes scorePop{0%{transform:scale(1)}35%{transform:scale(1.22);text-shadow:0 0 28px #fff9}100%{transform:scale(1)}}
+@keyframes pointFlash{0%{filter:brightness(1)}35%{filter:brightness(1.55)}100%{filter:brightness(1)}}
+@keyframes setVictory{0%{transform:scale(1);box-shadow:0 8px 22px #0003}25%{transform:scale(1.035);box-shadow:0 0 0 4px #facc15,0 0 45px #facc1588}60%{transform:scale(1.015);box-shadow:0 0 0 2px #facc15,0 0 28px #facc1566}100%{transform:scale(1);box-shadow:0 8px 22px #0003}}
+.score-pop{animation:scorePop .42s cubic-bezier(.2,.8,.2,1)}
+.point-flash{animation:pointFlash .45s ease}
+.set-victory{animation:setVictory .95s ease}
+.winner-celebrate{animation:setVictory .9s ease}
 .serve{font-size:9px;font-weight:850;letter-spacing:.08em;color:#fde68a;min-height:12px}
 .hidden{visibility:hidden;display:none!important}
 .panel{background:var(--panel);border-radius:15px;padding:14px}
@@ -48,7 +57,8 @@ button{touch-action:manipulation;cursor:pointer}
 .save-btn{width:100%;border:0;background:#15803d;color:#fff}
 .secondary:active,.save-btn:active{transform:scale(.99)}
 .winner{background:#14532d;border:1px solid #22c55e55;border-radius:15px;padding:15px;text-align:center}
-.trophy{font-size:28px}.winner-caption{font-size:10px;color:#bbf7d0;letter-spacing:.1em;font-weight:800}.winner-name{font-size:23px;font-weight:900;margin-top:4px}
+.trophy{font-size:28px;animation:trophyBounce .8s ease}
+@keyframes trophyBounce{0%{transform:translateY(-12px) scale(.6)}55%{transform:translateY(2px) scale(1.2)}100%{transform:translateY(0) scale(1)}}.winner-caption{font-size:10px;color:#bbf7d0;letter-spacing:.1em;font-weight:800}.winner-name{font-size:23px;font-weight:900;margin-top:4px}
 .saved-title-row{margin-bottom:8px}.text-btn{border:0;background:transparent;color:#93c5fd;font-size:11px;padding:5px}
 .saved-item{padding:9px 0;border-top:1px solid #334155;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .saved-item strong{font-size:12px}.saved-item small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
@@ -69,18 +79,17 @@ footer{text-align:center;color:#64748b;font-size:9px;letter-spacing:.08em;paddin
     grid-template-rows: auto auto minmax(0, 1fr) auto auto; gap: 7px 12px; align-content: stretch; overflow: hidden;
   }
   .topbar { grid-column: 1 / -1; min-height: 22px; }
-  .brand { font-size: 11px; } .ball { font-size: 17px; }
+  .brand { font-size: 11px; } .sks-logo { width:30px;height:25px;font-size:11px; } .wake-btn {font-size:8px;padding:4px 7px;}
   .status { padding: 4px 8px; font-size: 9px; }
   .heading { grid-column: 1 / -1; display:flex; align-items:baseline; justify-content:center; gap:10px; }
   .heading h1 { font-size: 18px; } .heading p { margin: 0; font-size: 9px; }
   .teams { grid-column: 1; grid-row: 3 / 5; gap: 8px; min-height: 0; }
-  .team-card { padding: 7px; gap: 4px; border-radius: 13px; justify-content:space-between; min-height:0; }
+  .team-card { padding: 8px 7px; gap: 4px; border-radius: 13px; justify-content:space-around; min-height:0; }
   .team-head { padding: 5px 3px; gap: 1px; }
   .team-name { font-size: clamp(12px, 2vw, 17px); } .team-sub { font-size: 8px; }
   .score { font-size: clamp(48px, 12vh, 76px); padding: 0; }
   .sets-label { font-size: 8px; } .sets-count { font-size: 17px; }
-  .point-btn { min-height: 42px; border-radius: 9px; font-size: 20px; }
-  .point-btn span { font-size: 11px; } .serve { font-size: 8px; min-height: 9px; }
+  .serve { font-size: 8px; min-height: 9px; }
   .panel { grid-column: 2; grid-row: 3; padding: 9px 11px; min-height:0; overflow:auto; }
   .panel-title { font-size: 10px; } .history-head { margin: 6px 0 3px; font-size: 8px; }
   .set-history { gap: 3px; } .set-row { font-size: 9px; } .set-row strong { font-size: 12px; }
@@ -97,7 +106,16 @@ footer{text-align:center;color:#64748b;font-size:9px;letter-spacing:.08em;paddin
 @media (orientation: landscape) and (max-height: 420px) {
   .app { gap: 4px 9px; padding-top: 3px; padding-bottom: 3px; }
   .heading h1 { font-size: 15px; } .team-card { padding: 5px; gap: 2px; }
-  .score { font-size: clamp(40px, 10vh, 58px); }
-  .point-btn { min-height: 34px; } .panel { padding: 6px 9px; }
+  .score { font-size: clamp(40px, 10vh, 58px); } .panel { padding: 6px 9px; }
   .secondary, .save-btn { min-height: 30px; }
 }
+
+@media (orientation: portrait){
+  .panel{padding:10px 12px}
+  .panel-title{font-size:10px}
+  .history-head{margin:7px 0 3px}
+  .set-history{gap:4px}
+  .set-row strong{font-size:14px}
+  .current-set{margin-top:7px;padding-top:7px}
+}
+@media (prefers-reduced-motion: reduce){.score-pop,.point-flash,.set-victory,.winner-celebrate,.trophy{animation:none!important;transition:none!important}}
