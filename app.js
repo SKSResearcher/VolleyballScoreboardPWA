@@ -4,6 +4,8 @@
   const initial = () => ({names:["TEAM RED","TEAM BLUE"],score:[0,0],sets:[0,0],results:[],serving:0,winner:-1,saved:[]});
   let state = load();
   let history = [];
+  let wakeLock = null;
+  let keepScreenOn = localStorage.getItem("volleyball-keep-screen-on") === "true";
 
   function load(){
     try { const raw=localStorage.getItem(STORAGE_KEY); return raw ? {...initial(),...JSON.parse(raw)} : initial(); }
@@ -22,7 +24,13 @@
     $("setsA").textContent=state.sets[0]; $("setsB").textContent=state.sets[1];
     $("serveA").classList.toggle("hidden",state.serving!==0||state.winner!==-1);
     $("serveB").classList.toggle("hidden",state.serving!==1||state.winner!==-1);
-    $("pointA").disabled=$("pointB").disabled=state.winner!==-1;
+    document.querySelectorAll(".team-card").forEach(card=>{
+      card.setAttribute("aria-disabled",String(state.winner!==-1));
+      card.classList.toggle("disabled",state.winner!==-1);
+    });
+    $("wakeBtn").classList.toggle("active",keepScreenOn);
+    $("wakeBtn").setAttribute("aria-pressed",String(keepScreenOn));
+    $("wakeBtn").textContent=keepScreenOn?"☀ SCREEN ON":"☾ SCREEN AUTO";
     $("undoBtn").disabled=history.length===0;
     $("setLabel").textContent=state.winner===-1 ? `SET ${state.results.length+1} · BEST OF 5` : "MATCH COMPLETED";
     $("matchStatus").textContent=state.winner===-1?"LIVE MATCH":"FINISHED";
@@ -36,6 +44,17 @@
     persist();
   }
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function animateTeam(team, wonSet=false){
+    const card=document.querySelector(`.team-card[data-team="${team}"]`);
+    if(!card)return;
+    card.classList.remove("point-flash","set-victory");
+    void card.offsetWidth;
+    card.classList.add(wonSet?"set-victory":"point-flash");
+    const score=$(team===0?"scoreA":"scoreB");
+    score.classList.remove("score-pop"); void score.offsetWidth; score.classList.add("score-pop");
+    setTimeout(()=>card.classList.remove("point-flash","set-victory"),1100);
+    setTimeout(()=>score.classList.remove("score-pop"),500);
+  }
   function addPoint(team){
     if(state.winner!==-1)return;
     history.push(snapshot());
@@ -43,7 +62,9 @@
     state.serving=team;
     const target=state.results.length===4?15:25;
     const [a,b]=state.score;
+    let setWon=false;
     if(state.score[team]>=target && Math.abs(a-b)>=2){
+      setWon=true;
       state.sets[team]++;
       state.results.push([...state.score]);
       state.score=[0,0];
@@ -51,9 +72,22 @@
       else toast(`Set ${state.results.length} won by ${state.names[team]}`);
     }
     render();
+    animateTeam(team,setWon);
+    if(setWon){
+      const panel=$("winnerPanel");
+      panel.classList.remove("winner-celebrate"); void panel.offsetWidth; panel.classList.add("winner-celebrate");
+    }
   }
-  $("pointA").addEventListener("click",()=>addPoint(0));
-  $("pointB").addEventListener("click",()=>addPoint(1));
+  document.querySelectorAll(".team-card").forEach(card=>{
+    card.addEventListener("click",event=>{
+      if(event.target.closest("input"))return;
+      addPoint(Number(card.dataset.team));
+    });
+    card.addEventListener("keydown",event=>{
+      if(event.target.closest("input"))return;
+      if(event.key==="Enter"||event.key===" "){event.preventDefault();addPoint(Number(card.dataset.team));}
+    });
+  });
   $("undoBtn").addEventListener("click",()=>{
     if(!history.length)return;
     state=history.pop();render();toast("Last action undone");
@@ -73,6 +107,19 @@
     if(!state.saved.length)return;
     if(confirm("Delete all saved match results?")){state.saved=[];render();toast("Saved matches cleared");}
   });
+  async function enableWakeLock(){
+    if(!("wakeLock" in navigator)){toast("This browser does not support screen lock prevention");keepScreenOn=false;localStorage.setItem("volleyball-keep-screen-on","false");render();return;}
+    try{wakeLock=await navigator.wakeLock.request("screen");wakeLock.addEventListener("release",()=>{wakeLock=null;});toast("Screen will stay on while the app is active");}
+    catch{keepScreenOn=false;localStorage.setItem("volleyball-keep-screen-on","false");toast("Could not keep the screen on");render();}
+  }
+  async function disableWakeLock(){if(wakeLock){await wakeLock.release();wakeLock=null;}toast("Automatic screen timeout restored");}
+  $("wakeBtn").addEventListener("click",async()=>{
+    keepScreenOn=!keepScreenOn;localStorage.setItem("volleyball-keep-screen-on",String(keepScreenOn));render();
+    if(keepScreenOn)await enableWakeLock();else await disableWakeLock();
+  });
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&keepScreenOn&&!wakeLock)enableWakeLock();});
+  if(keepScreenOn && document.visibilityState==="visible")enableWakeLock();
+
   window.addEventListener("beforeinstallprompt",e=>{
     e.preventDefault();window.deferredInstall=e;
     $("connectionState").textContent="INSTALL AVAILABLE";
