@@ -14,8 +14,8 @@
 <body>
   <main class="app">
     <header class="topbar">
-      <div class="brand"><span class="ball">🏐</span><span>VOLLEYBALL</span></div>
-      <span id="matchStatus" class="status live">LIVE MATCH</span>
+      <div class="brand"><span class="sks-logo" aria-label="SKS logo">SKS</span><span>VOLLEYBALL</span></div>
+      <div class="topbar-right"><button id="wakeBtn" class="wake-btn" type="button" aria-pressed="false">☀ KEEP SCREEN ON</button><span id="matchStatus" class="status live">LIVE MATCH</span></div>
     </header>
 
     <section class="heading">
@@ -24,27 +24,25 @@
     </section>
 
     <section class="teams" aria-label="Scoreboard">
-      <article class="team-card red">
+      <article class="team-card red" data-team="0" role="button" tabindex="0" aria-label="Tap to add a point to red team">
         <div class="team-head">
           <input id="teamAName" class="team-name" value="TEAM RED" maxlength="18" aria-label="Red team name">
-          <span class="team-sub">RED TEAM</span>
+          <span class="team-sub">RED TEAM · TAP TO SCORE</span>
         </div>
         <div id="scoreA" class="score" aria-live="polite">0</div>
         <div class="sets-label">SETS WON</div>
         <div id="setsA" class="sets-count">0</div>
-        <button id="pointA" class="point-btn" type="button" aria-label="Add point to red team">＋ <span>POINT</span></button>
         <div id="serveA" class="serve hidden">● SERVING</div>
       </article>
 
-      <article class="team-card blue">
+      <article class="team-card blue" data-team="1" role="button" tabindex="0" aria-label="Tap to add a point to blue team">
         <div class="team-head">
           <input id="teamBName" class="team-name" value="TEAM BLUE" maxlength="18" aria-label="Blue team name">
-          <span class="team-sub">BLUE TEAM</span>
+          <span class="team-sub">BLUE TEAM · TAP TO SCORE</span>
         </div>
         <div id="scoreB" class="score" aria-live="polite">0</div>
         <div class="sets-label">SETS WON</div>
         <div id="setsB" class="sets-count">0</div>
-        <button id="pointB" class="point-btn" type="button" aria-label="Add point to blue team">＋ <span>POINT</span></button>
         <div id="serveB" class="serve hidden">● SERVING</div>
       </article>
     </section>
