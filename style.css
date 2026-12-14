@@ -57,3 +57,47 @@ footer{text-align:center;color:#64748b;font-size:9px;letter-spacing:.08em;paddin
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e2e8f0;color:#0f172a;padding:10px 15px;border-radius:30px;font-size:12px;font-weight:750;transition:.2s;white-space:nowrap;max-width:90vw}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:480px){.app{padding-top:24px}.team-card{padding:15px}.teams{gap:14px}}
+
+
+/* Landscape: fit the complete scoreboard into one screen without scrolling */
+@media (orientation: landscape) and (max-height: 600px) {
+  body { overflow: hidden; }
+  .app {
+    width: min(100%, 980px); min-height: 100svh; height: 100svh;
+    padding: max(5px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(230px, .9fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto; gap: 7px 12px; align-content: stretch; overflow: hidden;
+  }
+  .topbar { grid-column: 1 / -1; min-height: 22px; }
+  .brand { font-size: 11px; } .ball { font-size: 17px; }
+  .status { padding: 4px 8px; font-size: 9px; }
+  .heading { grid-column: 1 / -1; display:flex; align-items:baseline; justify-content:center; gap:10px; }
+  .heading h1 { font-size: 18px; } .heading p { margin: 0; font-size: 9px; }
+  .teams { grid-column: 1; grid-row: 3 / 5; gap: 8px; min-height: 0; }
+  .team-card { padding: 7px; gap: 4px; border-radius: 13px; justify-content:space-between; min-height:0; }
+  .team-head { padding: 5px 3px; gap: 1px; }
+  .team-name { font-size: clamp(12px, 2vw, 17px); } .team-sub { font-size: 8px; }
+  .score { font-size: clamp(48px, 12vh, 76px); padding: 0; }
+  .sets-label { font-size: 8px; } .sets-count { font-size: 17px; }
+  .point-btn { min-height: 42px; border-radius: 9px; font-size: 20px; }
+  .point-btn span { font-size: 11px; } .serve { font-size: 8px; min-height: 9px; }
+  .panel { grid-column: 2; grid-row: 3; padding: 9px 11px; min-height:0; overflow:auto; }
+  .panel-title { font-size: 10px; } .history-head { margin: 6px 0 3px; font-size: 8px; }
+  .set-history { gap: 3px; } .set-row { font-size: 9px; } .set-row strong { font-size: 12px; }
+  .empty { font-size: 9px; margin: 3px 0; }
+  .current-set { margin-top: 5px; padding-top: 5px; font-size: 8px; }
+  .current-set strong { font-size: 12px; }
+  .actions { grid-column: 2; grid-row: 4; gap: 6px; }
+  .secondary, .save-btn { min-height: 36px; font-size: 10px; border-radius: 9px; }
+  .save-btn { grid-column: 2; grid-row: 5; }
+  .saved-panel, footer { display:none; }
+  .winner { padding: 5px; } .trophy { font-size: 17px; }
+  .winner-caption { font-size: 8px; } .winner-name { font-size: 15px; margin-top: 1px; }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  .app { gap: 4px 9px; padding-top: 3px; padding-bottom: 3px; }
+  .heading h1 { font-size: 15px; } .team-card { padding: 5px; gap: 2px; }
+  .score { font-size: clamp(40px, 10vh, 58px); }
+  .point-btn { min-height: 34px; } .panel { padding: 6px 9px; }
+  .secondary, .save-btn { min-height: 30px; }
+}
