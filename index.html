@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="A mobile-first volleyball scoreboard that works offline.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Volleyball Scoreboard</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="ball">🏐</span><span>VOLLEYBALL</span></div>
+      <span id="matchStatus" class="status live">LIVE MATCH</span>
+    </header>
+
+    <section class="heading">
+      <h1>SCOREBOARD</h1>
+      <p id="setLabel">SET 1 · BEST OF 5</p>
+    </section>
+
+    <section class="teams" aria-label="Scoreboard">
+      <article class="team-card red">
+        <div class="team-head">
+          <input id="teamAName" class="team-name" value="TEAM RED" maxlength="18" aria-label="Red team name">
+          <span class="team-sub">RED TEAM</span>
+        </div>
+        <div id="scoreA" class="score" aria-live="polite">0</div>
+        <div class="sets-label">SETS WON</div>
+        <div id="setsA" class="sets-count">0</div>
+        <button id="pointA" class="point-btn" type="button" aria-label="Add point to red team">＋ <span>POINT</span></button>
+        <div id="serveA" class="serve hidden">● SERVING</div>
+      </article>
+
+      <article class="team-card blue">
+        <div class="team-head">
+          <input id="teamBName" class="team-name" value="TEAM BLUE" maxlength="18" aria-label="Blue team name">
+          <span class="team-sub">BLUE TEAM</span>
+        </div>
+        <div id="scoreB" class="score" aria-live="polite">0</div>
+        <div class="sets-label">SETS WON</div>
+        <div id="setsB" class="sets-count">0</div>
+        <button id="pointB" class="point-btn" type="button" aria-label="Add point to blue team">＋ <span>POINT</span></button>
+        <div id="serveB" class="serve hidden">● SERVING</div>
+      </article>
+    </section>
+
+    <section id="winnerPanel" class="winner hidden" aria-live="polite">
+      <div class="trophy">🏆</div>
+      <div class="winner-caption">MATCH WINNER</div>
+      <div id="winnerName" class="winner-name"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">SET RESULTS</div>
+      <div class="history-head"><span id="historyNameA">TEAM RED</span><span id="historyNameB">TEAM BLUE</span></div>
+      <div id="setHistory" class="set-history"><p class="empty">Completed sets will appear here.</p></div>
+      <div id="currentSetRow" class="current-set"><span>CURRENT SET</span><strong id="currentScore">0 : 0</strong></div>
+    </section>
+
+    <section class="actions">
+      <button id="undoBtn" class="secondary" type="button" disabled>↶ <span>UNDO</span></button>
+      <button id="newBtn" class="secondary" type="button">⟳ <span>NEW MATCH</span></button>
+    </section>
+    <button id="saveBtn" class="save-btn" type="button">▣ <span>SAVE RESULT</span></button>
+
+    <section class="panel saved-panel">
+      <div class="saved-title-row"><div class="panel-title">SAVED MATCHES</div><button id="clearSavedBtn" class="text-btn" type="button">Clear</button></div>
+      <div id="savedMatches"><p class="empty">No saved matches yet.</p></div>
+    </section>
+
+    <footer><span id="connectionState">READY</span> · VOLLEYBALL SCOREBOARD</footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
