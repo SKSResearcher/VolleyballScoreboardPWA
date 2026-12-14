@@ -8,6 +8,14 @@ button{touch-action:manipulation;cursor:pointer}
 .topbar,.brand,.topbar-right,.actions,.saved-title-row,.history-head,.current-set{display:flex;align-items:center;justify-content:space-between}
 .brand{justify-content:flex-start;gap:9px;font-size:14px;font-weight:850;letter-spacing:.09em}
 .topbar-right{gap:8px}
+.social-links{display:flex;align-items:center;gap:5px}
+.social-link{width:30px;height:30px;display:grid;place-items:center;border:1px solid #475569;border-radius:9px;background:#172235;color:#e2e8f0;transition:transform .15s,background .15s,border-color .15s}
+.social-link svg{width:17px;height:17px;display:block;fill:currentColor}
+.social-link.instagram svg,.social-link.email svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.social-link.instagram .instagram-dot{fill:currentColor;stroke:none}
+.social-link.telegram{color:#38bdf8}.social-link.instagram{color:#f472b6}.social-link.github{color:#e2e8f0}.social-link.email{color:#fbbf24}
+.social-link:active{transform:scale(.92);background:#334155}
+.social-link:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .sks-logo{display:grid;place-items:center;width:38px;height:32px;border-radius:9px;background:linear-gradient(135deg,#ef4444 0 48%,#2563eb 52%);font-size:14px;font-weight:1000;letter-spacing:-.07em;color:#fff;text-shadow:0 1px 3px #0008;box-shadow:0 3px 12px #0005;border:1px solid #ffffff55}
 .wake-btn{border:1px solid #475569;background:#172235;color:#cbd5e1;border-radius:30px;padding:7px 9px;font-size:9px;font-weight:850;letter-spacing:.03em;white-space:nowrap}
 .wake-btn.active{background:#14532d;border-color:#22c55e;color:#bbf7d0}
@@ -80,6 +88,7 @@ footer{text-align:center;color:#64748b;font-size:9px;letter-spacing:.08em;paddin
   }
   .topbar { grid-column: 1 / -1; min-height: 22px; }
   .brand { font-size: 11px; } .sks-logo { width:30px;height:25px;font-size:11px; } .wake-btn {font-size:8px;padding:4px 7px;}
+  .topbar-right{gap:5px}.social-links{gap:3px}.social-link{width:25px;height:25px;border-radius:7px}.social-link svg{width:14px;height:14px}
   .status { padding: 4px 8px; font-size: 9px; }
   .heading { grid-column: 1 / -1; display:flex; align-items:baseline; justify-content:center; gap:10px; }
   .heading h1 { font-size: 18px; } .heading p { margin: 0; font-size: 9px; }
